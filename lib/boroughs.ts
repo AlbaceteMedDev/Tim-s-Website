@@ -94,6 +94,12 @@ export const boroughs: Borough[] = [
     ],
     whyHouseCalls:
       "Queens is the largest borough by area, and its transit map leaves entire neighborhoods — the Rockaways, eastern Queens, College Point — far from any wound specialty center. For the borough's many multigenerational households caring for aging parents at home, a wound specialist who comes to the kitchen table changes everything.",
+    relatedCards: [
+      { service: "pressure-injuries" },
+      { service: "wound-debridement" },
+      { service: "advanced-therapies" },
+      { service: "surgical-wounds" },
+    ],
   },
   {
     slug: "the-bronx",
