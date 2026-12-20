@@ -365,3 +365,37 @@ button { font: inherit; cursor: pointer; }
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   margin-top: 3.5rem;
 }
+
+
+/* Queens page enhancements: unique classes only; other boroughs retain their styling. */
+.queens-hero-cta { margin:2rem 0 0; flex-wrap:wrap; }
+.queens-statistics { padding-top:clamp(3.5rem,5vw,6rem); background:var(--paper-2); }
+.queens-stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong); margin-top:1.75rem; }
+.queens-stat-card { background:var(--card); padding:clamp(1.25rem,2.4vw,2.25rem); }
+.queens-stat-value { font-family:var(--font-display),sans-serif; font-size:clamp(2.6rem,5vw,4.8rem); font-weight:650; letter-spacing:-.065em; line-height:1.05; color:var(--forest); }
+.queens-stat-label { display:block; font-weight:650; font-size:1.05rem; line-height:1.3; margin-top:.9rem; text-decoration-thickness:1px; text-underline-offset:3px; }
+.queens-stat-label:hover { color:var(--green); }
+.queens-stat-date { color:var(--ink-mute); font-size:var(--text-xs); font-family:var(--font-mono),monospace; margin-top:.8rem; }
+.queens-stat-note { margin-top:.35rem; font-size:var(--text-sm); color:var(--ink-2); }
+.queens-stats-context { max-width:64rem; margin-top:clamp(2.5rem,4vw,4rem); }
+.queens-stats-context h3 { font-size:var(--text-2xl); }
+.queens-stats-context p { max-width:75ch; margin-top:1rem; }
+.queens-stats-context a,.queens-faq-actions a { color:var(--forest); text-decoration:underline; text-underline-offset:3px; }
+.queens-copy { max-width:68rem; }
+.queens-copy > p { max-width:75ch; margin-top:1.25rem; }
+.queens-care-list { display:grid; gap:.8rem; margin:1.5rem 0; padding-left:1.4rem; max-width:75ch; }
+.queens-care-list li { padding-left:.35rem; }
+.queens-resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong); margin-top:2.3rem; }
+.queens-resource-card { padding:clamp(1.4rem,2.5vw,2.2rem); background:var(--card); }
+.queens-resource-card h3 { font-size:var(--text-xl); line-height:1.25; }
+.queens-resource-card h3 a { text-decoration:none; border-bottom:1px solid var(--line-strong); }
+.queens-resource-card h3 a:hover { color:var(--green); }
+.queens-resource-card p { margin-top:.9rem; font-size:var(--text-base); line-height:1.6; }
+.queens-disclaimer { font-size:var(--text-sm); color:var(--ink-mute); margin-top:1.2rem; }
+.queens-faq-accordion { margin-top:2.5rem; max-width:58rem; }
+.queens-faq-actions { margin-top:1.6rem; }
+@media(max-width:760px) {
+  .queens-stats-grid { grid-template-columns:1fr; }
+  .queens-stat-card { padding:1.7rem; }
+  .queens-resource-grid { grid-template-columns:1fr; }
+}

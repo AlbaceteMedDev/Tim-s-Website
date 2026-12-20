@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import ServiceIcon from "@/components/ServiceIcon";
 import CTABand from "@/components/CTABand";
+import { QueensStatistics, QueensCaregiverResources, QueensFaqs } from "@/components/QueensEnhancements";
 import ContentSections from "@/components/ContentSections";
 import StitchDivider from "@/components/StitchDivider";
 import { boroughs, getBorough } from "@/lib/boroughs";
@@ -42,6 +43,10 @@ export default async function BoroughPage({ params }: Props) {
   if (!borough) notFound();
 
   const where = `lib/boroughs.ts → "${borough.slug}"`;
+  const isQueens = borough.slug === "queens";
+  const displayedServices = isQueens
+    ? [...services].sort((a, b) => Number(b.slug === "pressure-injuries") - Number(a.slug === "pressure-injuries"))
+    : services;
   const relatedCards = resolveRelatedCards({
     where,
     custom: borough.relatedCards,
@@ -100,6 +105,12 @@ export default async function BoroughPage({ params }: Props) {
           <span className="eyebrow">Service area</span>
           <h1>{borough.headline}</h1>
           <p className="section-lede">{borough.intro}</p>
+          {isQueens && (
+            <div className="hero-actions queens-hero-cta">
+              <a href={`tel:${site.phoneHref}`} className="btn btn-primary">Call {site.phone}</a>
+              <Link href="/contact" className="btn btn-ghost">Request a Queens Visit</Link>
+            </div>
+          )}
           <div className="hood-chips">
             {borough.neighborhoods.map((n) => (
               <span key={n} className="hood-chip">
@@ -133,9 +144,9 @@ export default async function BoroughPage({ params }: Props) {
           </Reveal>
           <Reveal delay={0.12}>
             <aside className="aside-card" style={{ position: "static" }}>
-              <h3>Every service, available in {borough.name}</h3>
+              <h3>{isQueens ? "Advanced Wound Care Services Available in Queens" : `Every service, available in ${borough.name}`}</h3>
               <div className="aside-links">
-                {services.map((s) => {
+                {displayedServices.map((s) => {
                   const combo = getCombo(s.slug, borough.slug);
                   return (
                     <Link
@@ -155,6 +166,10 @@ export default async function BoroughPage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+
+      {isQueens && <QueensStatistics />}
+
+      {isQueens && <QueensCaregiverResources />}
 
       {/* Complex & non-healing wounds — local intent + link into the pillar */}
       <section className="section section-night">
@@ -200,7 +215,7 @@ export default async function BoroughPage({ params }: Props) {
         <div className="container">
           <Reveal>
             <span className="eyebrow">Most requested in {borough.name}</span>
-            <h2 className="section-title">Common reasons neighbors call us.</h2>
+            <h2 className="section-title">{isQueens ? "Common Wounds and Treatments We Help With" : "Common reasons neighbors call us."}</h2>
           </Reveal>
           <div className="grid-cards">
             {relatedCards.map((card, i) => (
@@ -222,9 +237,13 @@ export default async function BoroughPage({ params }: Props) {
         </div>
       </section>
 
+      {isQueens && <QueensFaqs />}
+
       <CTABand
         title={`Need wound care in ${borough.name} this week?`}
-        copy="Call now and we'll find the earliest visit that fits your schedule — urgent wounds are prioritized."
+        copy={isQueens
+          ? "Contact Apollo Wound Care to discuss your loved one’s needs and arrange an in-home evaluation. Our team will review your situation and discuss the next available appointment."
+          : "Call now and we'll find the earliest visit that fits your schedule — urgent wounds are prioritized."}
       />
     </>
   );
